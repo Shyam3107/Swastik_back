@@ -45,6 +45,7 @@ export const uploadUTCLBills = async (req, res) => {
             const quantity = Number(item.quantity);
             const eWayBillNo = item.billNo;
             const eWayBillExpiry = item.billDate
+            const location = item.destination;
 
             // For Excel, DI whose rate hasn't been updated
             let tempObj = { ...item, reason: "" };
@@ -52,7 +53,7 @@ export const uploadUTCLBills = async (req, res) => {
                 throw `All Fields are required for row no. ${ind + 2}`;
             }
 
-            let updateData = { billingRate, rate };
+            let updateData = { billingRate, rate, location };
 
             if (eWayBillNo && eWayBillNo?.length > 0) {
                 updateData.eWayBillNo = eWayBillNo;
@@ -80,6 +81,7 @@ export const uploadUTCLBills = async (req, res) => {
                     Rate: rate,
                     "E-way Bill No.": eWayBillNo,
                     "E-way Bill Expiry": eWayBillExpiry,
+                    Destination: location,
                 });
             }
 

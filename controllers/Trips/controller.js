@@ -134,6 +134,11 @@ export const uploadTrips = async (req, res) => {
           mssg = `${fileHeader[index]} is required for DI No. ${diNo}`;
         } else if (head === "driverPhone" && !validatePhoneNo(value))
           mssg = `Fill Valid Driver Phone No. for DI No. ${diNo}`;
+        // And to check Diesel unit should be Amount if Diesel is more than 350, else Litre
+        else if (item["Diesel"] > 350 && value !== "Amount")
+          mssg = `Diesel In should be Amount for DI No. ${diNo}`;
+        else if (item["Diesel"] <= 350 && value !== "Litre")
+          mssg = `Diesel In should be Litre for DI No. ${diNo}`;
         else if (
           // If Diesel has value but unit ie Litre or Amount is not defined
           item["Diesel"] &&
@@ -141,6 +146,7 @@ export const uploadTrips = async (req, res) => {
           value !== "Litre" &&
           value !== "Amount"
         )
+          // This is to check Diesel unit should be Litre or Amount, if Diesel has value
           mssg = `Diesel In should be Litre or Amount for DI No. ${diNo}`;
         else if (item["Diesel"] && !item["Pump Name"])
           // Diesel Taken but Pump name not defined
@@ -320,8 +326,14 @@ export const addTrips = [
 
       if (!validatePhoneNo(req.body.driverPhone)) throw "Enter Valid Phone No.";
 
-      if (diesel && dieselIn !== "Litre" && dieselIn !== "Amount")
+      if (diesel > 350 && dieselIn !== "Amount")
+        throw "Diesel In Field should be Amount if Diesel is more than 350";
+      else if (diesel <= 350 && dieselIn !== "Litre")
+        throw "Diesel In Field should be Litre if Diesel is less than or equal to 350";
+
+      if (diesel && dieselIn !== "Litre" && dieselIn !== "Amount") {
         throw "Diesel In Field should be Litre or Amount";
+      }
 
       if (diesel && !pumpName) throw "Pump Name is required if Diesel Taken";
 
@@ -380,8 +392,14 @@ export const editTrips = [
 
       if (!validatePhoneNo(req.body.driverPhone)) throw "Enter Valid Phone No.";
 
-      if (diesel && dieselIn !== "Litre" && dieselIn !== "Amount")
+      if (diesel && dieselIn !== "Litre" && dieselIn !== "Amount") {
         throw "Diesel In Field should be Litre or Amount";
+      }
+
+      if (diesel > 350 && dieselIn !== "Amount")
+        throw "Diesel In Field should be Amount if Diesel is more than 350";
+      else if (diesel <= 350 && dieselIn !== "Litre")
+        throw "Diesel In Field should be Litre if Diesel is less than or equal to 350";
 
       if (diesel && !pumpName) throw "Pump Name is required if Diesel Taken";
 
