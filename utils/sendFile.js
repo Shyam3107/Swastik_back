@@ -3,7 +3,9 @@ import exceljs from "exceljs";
 export const createExcelFile = (columns = [], rows = [], workSheets = []) => {
   let workbook = new exceljs.Workbook();
   workSheets.forEach((val, index) => {
-    let worksheet = workbook.addWorksheet(val);
+    let worksheet = workbook.addWorksheet(val, {
+      views: [{ state: 'frozen', ySplit: 1 }],
+    });
     worksheet.columns = columns[index];
 
     worksheet.addRows(rows[index]);

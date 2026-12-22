@@ -135,9 +135,10 @@ export const uploadTrips = async (req, res) => {
         } else if (head === "driverPhone" && !validatePhoneNo(value))
           mssg = `Fill Valid Driver Phone No. for DI No. ${diNo}`;
         // And to check Diesel unit should be Amount if Diesel is more than 350, else Litre
-        else if (item["Diesel"] > 350 && value !== "Amount")
+        else if (item["Diesel"] > 350 && item["Diesel In"] !== "Amount") {
           mssg = `Diesel In should be Amount for DI No. ${diNo}`;
-        else if (item["Diesel"] <= 350 && value !== "Litre")
+        }
+        else if (item["Diesel"] <= 350 && item["Diesel In"] !== "Litre")
           mssg = `Diesel In should be Litre for DI No. ${diNo}`;
         else if (
           // If Diesel has value but unit ie Litre or Amount is not defined

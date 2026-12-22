@@ -612,7 +612,7 @@ export const downloadAllVehicleWiseReport = async (req, res) => {
         if (!data[veh]) data[veh] = [];
         data[veh] = tempTripVehicle[veh];
         a++;
-      } else {
+      } else { // Diesel and Vehicle No. is same then merge the data of both Trips and Diesel
         const veh = tripsData[a];
         if (!data[veh]) data[veh] = [];
         const tl = tempTripVehicle[veh].length; // Number of Trips for the Vehicle
@@ -632,9 +632,11 @@ export const downloadAllVehicleWiseReport = async (req, res) => {
           data[veh].push(tempTripVehicle[veh][k]);
         }
         for (let k = j; k < dl; k++) {
-          data[veh].push({ ...tempDieselVehicle[veh][k], 
-            date: tempDieselVehicle[veh][k].pumpDate, 
-            pumpAmount: tempDieselVehicle[veh][j].amount, });
+          data[veh].push({
+            ...tempDieselVehicle[veh][k],
+            date: tempDieselVehicle[veh][k].pumpDate,
+            pumpAmount: tempDieselVehicle[veh][k].amount,
+          });
         }
         a++;
         b++;
@@ -724,10 +726,10 @@ export const downloadAllVehicleWiseReport = async (req, res) => {
         location: "Total",
         quantity: { formula: `SUM(E2:E${data[vehicleNo].length + 1})` },
         total: { formula: `SUM(H2:H${data[vehicleNo].length + 1})` },
-        diesel: { formula: `SUM(I2:I${data[vehicleNo].length + 1})` },
+        //diesel: { formula: `SUM(I2:I${data[vehicleNo].length + 1})` },
         pumpDiesel: { formula: `SUM(J2:J${data[vehicleNo].length + 1})` },
-        //pumpAmount: { formula: `SUM(M2:M${data[vehicleNo].length + 1})` },
-        shortae: { formula: `SUM(L2:L${data[vehicleNo].length + 1})` },
+        pumpAmount: { formula: `SUM(K2:K${data[vehicleNo].length + 1})` },
+        shortage: { formula: `SUM(L2:L${data[vehicleNo].length + 1})` },
         shortageAmount: { formula: `SUM(M2:M${data[vehicleNo].length + 1})` },
         driverCash: { formula: `SUM(N2:N${data[vehicleNo].length + 1})` },
         vehicleCash: { formula: `SUM(O2:O${data[vehicleNo].length + 1})` },
