@@ -735,6 +735,29 @@ export const downloadAllVehicleWiseReport = async (req, res) => {
         vehicleCash: { formula: `SUM(O2:O${data[vehicleNo].length + 1})` },
       });
 
+      // For bachat of vehicle and Driver pay
+      data[vehicleNo].push({});
+      const lastRow = data[vehicleNo].length;
+      data[vehicleNo].push(...[{
+        diesel: "Vehicle Bachat",
+        pumpDiesel: { formula: `H${lastRow}-I${lastRow}-K${lastRow}-M${lastRow}-N${lastRow}-O${lastRow}` },
+        shortageAmount: "Driver Salary",
+        driverCash: 8000,
+      }, {
+        shortageAmount: "Total Trip Amount",
+        driverCash: 0
+      }, {
+        shortageAmount: "Driver Taken",
+        driverCash: { formula: `N${lastRow}` },
+      }, {
+        shortageAmount: "Shortage Amount",
+        driverCash: { formula: `M${lastRow}` },
+      },
+      {
+        shortageAmount: "Driver Payable",
+        driverCash: { formula: `N${lastRow + 2}+N${lastRow + 3}-N${lastRow + 4}-N${lastRow + 5}` },
+      }]);
+
       // if Vehicle No. is in Fleet then it is self vehicle else Market vehicle
       if (tempFleet[vehicleNo]) {
         vehicleNoSelf.push(vehicleNo);
